@@ -211,3 +211,47 @@ The Livy API approach (`scripts/02_load_data.py`) works in theory but requires a
 ### Status
 
 Workaround in place. Livy script retained for larger capacities.
+
+---
+
+## Finding 006: Fabric LLM Discovers Junction Tables Without Ontology
+
+**Date:** 2026-03-25
+**Phase:** Phase 7 — Live Agent Testing
+
+### What Happened
+
+Both agents were asked: *"What is the average loan balance per country, based on the borrower's country of residence?"*
+
+This was expected to be a **strong win for the ontology agent** because it requires navigating through `loan_borrower_link` (junction table) — there's no direct FK between `loan` and `borrower`.
+
+**Result:** Both agents returned **identical numbers**. The naked agent discovered the junction table on its own.
+
+### Why This Happened
+
+The Fabric Data Agent uses an LLM (likely GPT-4) that can:
+- Inspect the DDL schema and discover FK relationships
+- Identify junction tables by pattern (table with two FKs and a role column)
+- Generate correct multi-table JOINs from schema inspection alone
+
+### What the Ontology Agent Did Differently
+
+The ontology agent **explained its approach before executing**: "I will recommend the following approach: Use the borrower's country_of_residence to group borrowers..." — this is the guardrail behavior from the AI instructions.
+
+The naked agent just returned numbers without explanation.
+
+### Implication
+
+The LLM-powered Fabric agent is significantly smarter than our rule-based simulated naked agent. The junction table test doesn't differentiate as strongly in practice as predicted in theory.
+
+The ontology's value shifts from **"I know the join path" to "I enforce process"**:
+- Governed metric formulas (not just correct SQL, but the *right* formula)
+- Explain-before-execute pattern
+- Ambiguity detection
+- Disallowed interpretation enforcement
+
+The benchmark should focus testing on these governance dimensions rather than basic join discovery.
+
+### Status
+
+Documented. This reframes the ontology value proposition from structural (join paths) to governance (process and correctness).
