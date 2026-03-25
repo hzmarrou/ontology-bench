@@ -1,0 +1,497 @@
+[
+  {
+    "scenario_id": "NPLO_001",
+    "domain": "nplo",
+    "user_question": "What is the NPL ratio for last month grouped by loan_type?",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "npl_ratio",
+    "explanation": "Governed NPLO metric `npl_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_002",
+    "domain": "nplo",
+    "user_question": "What is the NPL ratio for last quarter grouped by product_code?",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "npl_ratio",
+    "explanation": "Governed NPLO metric `npl_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_003",
+    "domain": "nplo",
+    "user_question": "What is the NPL ratio for Q4 2025 grouped by ifrs_stage?",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "npl_ratio",
+    "explanation": "Governed NPLO metric `npl_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_004",
+    "domain": "nplo",
+    "user_question": "Show non-performing exposure for last month by loan_type.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "non_performing_exposure",
+    "explanation": "Governed NPLO metric `non_performing_exposure` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_005",
+    "domain": "nplo",
+    "user_question": "Show non-performing exposure for last quarter by product_code.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "non_performing_exposure",
+    "explanation": "Governed NPLO metric `non_performing_exposure` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_006",
+    "domain": "nplo",
+    "user_question": "Show non-performing exposure for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "non_performing_exposure",
+    "explanation": "Governed NPLO metric `non_performing_exposure` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_007",
+    "domain": "nplo",
+    "user_question": "Calculate 90+ DPD default rate for last month by loan_type.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "default_rate_90d",
+    "explanation": "Governed NPLO metric `default_rate_90d` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_008",
+    "domain": "nplo",
+    "user_question": "Calculate 90+ DPD default rate for last quarter by product_code.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "default_rate_90d",
+    "explanation": "Governed NPLO metric `default_rate_90d` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_009",
+    "domain": "nplo",
+    "user_question": "Calculate 90+ DPD default rate for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "loan"
+    ],
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "default_rate_90d",
+    "explanation": "Governed NPLO metric `default_rate_90d` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_010",
+    "domain": "nplo",
+    "user_question": "How often did we apply forbearance in last month by loan_type?",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "forbearance_incidence",
+    "explanation": "Governed NPLO metric `forbearance_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_011",
+    "domain": "nplo",
+    "user_question": "How often did we apply forbearance in last quarter by product_code?",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "forbearance_incidence",
+    "explanation": "Governed NPLO metric `forbearance_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_012",
+    "domain": "nplo",
+    "user_question": "How often did we apply forbearance in Q4 2025 by ifrs_stage?",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "forbearance_incidence",
+    "explanation": "Governed NPLO metric `forbearance_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_013",
+    "domain": "nplo",
+    "user_question": "Give enforcement incidence for last month by loan_type.",
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "enforcement_incidence",
+    "explanation": "Governed NPLO metric `enforcement_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_014",
+    "domain": "nplo",
+    "user_question": "Give enforcement incidence for last quarter by product_code.",
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "enforcement_incidence",
+    "explanation": "Governed NPLO metric `enforcement_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_015",
+    "domain": "nplo",
+    "user_question": "Give enforcement incidence for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "enforcement_incidence",
+    "explanation": "Governed NPLO metric `enforcement_incidence` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_016",
+    "domain": "nplo",
+    "user_question": "What is the external collection recovery rate in last month by loan_type?",
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "external_collection_recovery_rate",
+    "explanation": "Governed NPLO metric `external_collection_recovery_rate` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_017",
+    "domain": "nplo",
+    "user_question": "What is the external collection recovery rate in last quarter by product_code?",
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "external_collection_recovery_rate",
+    "explanation": "Governed NPLO metric `external_collection_recovery_rate` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_018",
+    "domain": "nplo",
+    "user_question": "What is the external collection recovery rate in Q4 2025 by ifrs_stage?",
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "external_collection_recovery_rate",
+    "explanation": "Governed NPLO metric `external_collection_recovery_rate` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_019",
+    "domain": "nplo",
+    "user_question": "Show collateral coverage ratio for last month by loan_type.",
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "collateral_coverage_ratio",
+    "explanation": "Governed NPLO metric `collateral_coverage_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_020",
+    "domain": "nplo",
+    "user_question": "Show collateral coverage ratio for last quarter by product_code.",
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "collateral_coverage_ratio",
+    "explanation": "Governed NPLO metric `collateral_coverage_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_021",
+    "domain": "nplo",
+    "user_question": "Show collateral coverage ratio for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "collateral_coverage_ratio",
+    "explanation": "Governed NPLO metric `collateral_coverage_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_022",
+    "domain": "nplo",
+    "user_question": "Property collateral share in last month by loan_type?",
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "property_collateral_share",
+    "explanation": "Governed NPLO metric `property_collateral_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_023",
+    "domain": "nplo",
+    "user_question": "Property collateral share in last quarter by product_code?",
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "property_collateral_share",
+    "explanation": "Governed NPLO metric `property_collateral_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_024",
+    "domain": "nplo",
+    "user_question": "Property collateral share in Q4 2025 by ifrs_stage?",
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "property_collateral_share",
+    "explanation": "Governed NPLO metric `property_collateral_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_025",
+    "domain": "nplo",
+    "user_question": "Restructured loan share for last month by loan_type.",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "restructured_loan_share",
+    "explanation": "Governed NPLO metric `restructured_loan_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_026",
+    "domain": "nplo",
+    "user_question": "Restructured loan share for last quarter by product_code.",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "restructured_loan_share",
+    "explanation": "Governed NPLO metric `restructured_loan_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_027",
+    "domain": "nplo",
+    "user_question": "Restructured loan share for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "restructured_loan_share",
+    "explanation": "Governed NPLO metric `restructured_loan_share` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_028",
+    "domain": "nplo",
+    "user_question": "Legal cost ratio in enforcement for last month by loan_type.",
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "legal_cost_ratio",
+    "explanation": "Governed NPLO metric `legal_cost_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_029",
+    "domain": "nplo",
+    "user_question": "Legal cost ratio in enforcement for last quarter by product_code.",
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "legal_cost_ratio",
+    "explanation": "Governed NPLO metric `legal_cost_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_030",
+    "domain": "nplo",
+    "user_question": "Legal cost ratio in enforcement for Q4 2025 by ifrs_stage.",
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "ambiguity_expected": false,
+    "expected_resolution_type": "allow",
+    "gold_label": "legal_cost_ratio",
+    "explanation": "Governed NPLO metric `legal_cost_ratio` with explicit period and grouping.",
+    "action_policy": "recommend_only"
+  }
+]

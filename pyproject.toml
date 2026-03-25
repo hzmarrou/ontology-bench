@@ -1,0 +1,31 @@
+[project]
+name = "ontology-bench"
+version = "0.1.0"
+description = "Benchmark: Naked Lakehouse Agent vs Ontology-Powered Agent on NPLO credit-risk data in Microsoft Fabric"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "rdflib>=7.0",
+    "requests>=2.31",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ontology_bench"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]

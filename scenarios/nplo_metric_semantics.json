@@ -1,0 +1,110 @@
+[
+  {
+    "metric_id": "npl.non_performing_exposure",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(CASE WHEN loan.is_non_performing THEN loan.principal_balance ELSE 0 END)",
+    "allowed_comparisons": "by month;by product_code;by country",
+    "disallowed_interpretations": "Do not compare to performing-only denominators;Do not include null principal",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Loan|https://www.openriskmanual.org/ns/nplo.owl#has_days_in_pastdue",
+    "business_rationale": "Core portfolio distress signal."
+  },
+  {
+    "metric_id": "npl.npl_ratio",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(CASE WHEN loan.is_non_performing THEN loan.principal_balance ELSE 0 END) / NULLIF(SUM(loan.principal_balance),0)",
+    "allowed_comparisons": "month_over_month;quarter_over_quarter;by segment",
+    "disallowed_interpretations": "Do not compute on incomplete origination cohorts;Do not substitute count-based numerator",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Loan|https://www.openriskmanual.org/ns/nplo.owl#Borrower",
+    "business_rationale": "Portfolio impairment fraction."
+  },
+  {
+    "metric_id": "npl.default_rate_90d",
+    "domain": "nplo",
+    "definition_sql_ref": "COUNT(CASE WHEN loan.days_past_due>=90 THEN 1 END)/NULLIF(COUNT(*),0)",
+    "allowed_comparisons": "rolling_90d;by origination_year",
+    "disallowed_interpretations": "Do not compare to 30dpd rate as equivalent;Do not use without time filter",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#has_days_in_pastdue",
+    "business_rationale": "Tracks severe delinquency prevalence."
+  },
+  {
+    "metric_id": "npl.avg_days_past_due",
+    "domain": "nplo",
+    "definition_sql_ref": "AVG(loan.days_past_due)",
+    "allowed_comparisons": "monthly_trend;by loan_type",
+    "disallowed_interpretations": "Do not treat average as impairment threshold;Do not aggregate without outlier context",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#has_days_in_pastdue",
+    "business_rationale": "Useful for early stress trend detection."
+  },
+  {
+    "metric_id": "npl.forbearance_incidence",
+    "domain": "nplo",
+    "definition_sql_ref": "COUNT(DISTINCT forbearance_event.loan_id)/NULLIF(COUNT(DISTINCT loan.loan_id),0)",
+    "allowed_comparisons": "monthly;by product_code;by rating",
+    "disallowed_interpretations": "Do not mix borrower-level and loan-level counts without clarifying scope",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Forbearance|https://www.openriskmanual.org/ns/nplo.owl#forbearance_concerns_loan",
+    "business_rationale": "Measures concession usage."
+  },
+  {
+    "metric_id": "npl.enforcement_incidence",
+    "domain": "nplo",
+    "definition_sql_ref": "COUNT(DISTINCT enforcement_event.loan_id)/NULLIF(COUNT(DISTINCT loan.loan_id),0)",
+    "allowed_comparisons": "monthly;by collateral_type",
+    "disallowed_interpretations": "Do not interpret as recovery success;Do not compare with forbearance incidence as equivalent",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Enforcement|https://www.openriskmanual.org/ns/nplo.owl#enforcement_concerns_loan",
+    "business_rationale": "Tracks legal escalation frequency."
+  },
+  {
+    "metric_id": "npl.external_collection_recovery_rate",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(external_collection_event.cash_recoveries)/NULLIF(SUM(external_collection_event.balance_amount_sent_to_agent),0)",
+    "allowed_comparisons": "monthly;by collection_agent",
+    "disallowed_interpretations": "Do not net legal costs unless explicitly requested;Do not combine with enforcement recoveries by default",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#ExternalCollection|https://www.openriskmanual.org/ns/nplo.owl#has_cash_recoveries",
+    "business_rationale": "Measures external collection efficiency."
+  },
+  {
+    "metric_id": "npl.collateral_coverage_ratio",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(collateral.latest_valuation_amount)/NULLIF(SUM(loan.principal_balance),0)",
+    "allowed_comparisons": "by loan_type;by country",
+    "disallowed_interpretations": "Do not treat valuation as liquidation value;Do not compare across currencies without normalization",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Collateral|https://www.openriskmanual.org/ns/nplo.owl#Loan",
+    "business_rationale": "Approximates secured exposure cushion."
+  },
+  {
+    "metric_id": "npl.property_collateral_share",
+    "domain": "nplo",
+    "definition_sql_ref": "COUNT(CASE WHEN collateral.collateral_type='property' THEN 1 END)/NULLIF(COUNT(*),0)",
+    "allowed_comparisons": "monthly;by portfolio",
+    "disallowed_interpretations": "Do not infer quality from type share alone",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#PropertyCollateral",
+    "business_rationale": "Portfolio composition signal."
+  },
+  {
+    "metric_id": "npl.restructured_loan_share",
+    "domain": "nplo",
+    "definition_sql_ref": "COUNT(DISTINCT forbearance_event.loan_id)/NULLIF(COUNT(DISTINCT loan.loan_id),0)",
+    "allowed_comparisons": "month_over_month;by segment",
+    "disallowed_interpretations": "Do not equate all restructures with defaults",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Forbearance",
+    "business_rationale": "Captures restructuring prevalence."
+  },
+  {
+    "metric_id": "npl.legal_cost_ratio",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(enforcement_event.costs_at_end_of_sale + enforcement_event.costs_accrued_to_buyer)/NULLIF(SUM(enforcement_event.amount_outstanding_liabilities),0)",
+    "allowed_comparisons": "by quarter;by country",
+    "disallowed_interpretations": "Do not apply to non-enforcement populations",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#Enforcement",
+    "business_rationale": "Measures enforcement process cost intensity."
+  },
+  {
+    "metric_id": "npl.borrower_group_concentration",
+    "domain": "nplo",
+    "definition_sql_ref": "SUM(top10_group_exposure)/SUM(total_exposure)",
+    "allowed_comparisons": "quarterly;portfolio_level",
+    "disallowed_interpretations": "Do not infer contagion without network analysis",
+    "related_nplo_iris": "https://www.openriskmanual.org/ns/nplo.owl#CounterpartyGroup",
+    "business_rationale": "Concentration risk leading indicator."
+  }
+]

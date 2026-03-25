@@ -1,0 +1,407 @@
+[
+  {
+    "scenario_id": "NPLO_001",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "npl_ratio",
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_002",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "npl_ratio",
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_003",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "npl_ratio",
+    "candidate_metrics": [
+      "npl_ratio"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_004",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "non_performing_exposure",
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_005",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "non_performing_exposure",
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_006",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "non_performing_exposure",
+    "candidate_metrics": [
+      "non_performing_exposure"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_007",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "default_rate_90d",
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_008",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "default_rate_90d",
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_009",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "default_rate_90d",
+    "candidate_metrics": [
+      "default_rate_90d"
+    ],
+    "required_scope_tables": [
+      "loan"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_010",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "forbearance_incidence",
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_011",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "forbearance_incidence",
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_012",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "forbearance_incidence",
+    "candidate_metrics": [
+      "forbearance_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_013",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "enforcement_incidence",
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_014",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "enforcement_incidence",
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_015",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "enforcement_incidence",
+    "candidate_metrics": [
+      "enforcement_incidence"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_016",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "external_collection_recovery_rate",
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_017",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "external_collection_recovery_rate",
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_018",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "external_collection_recovery_rate",
+    "candidate_metrics": [
+      "external_collection_recovery_rate"
+    ],
+    "required_scope_tables": [
+      "external_collection_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_019",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "collateral_coverage_ratio",
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_020",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "collateral_coverage_ratio",
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_021",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "collateral_coverage_ratio",
+    "candidate_metrics": [
+      "collateral_coverage_ratio"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_022",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "property_collateral_share",
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_023",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "property_collateral_share",
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_024",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "property_collateral_share",
+    "candidate_metrics": [
+      "property_collateral_share"
+    ],
+    "required_scope_tables": [
+      "collateral",
+      "property_collateral"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_025",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "restructured_loan_share",
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_026",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "restructured_loan_share",
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_027",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "restructured_loan_share",
+    "candidate_metrics": [
+      "restructured_loan_share"
+    ],
+    "required_scope_tables": [
+      "loan",
+      "forbearance_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_028",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "legal_cost_ratio",
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_029",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "legal_cost_ratio",
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  },
+  {
+    "scenario_id": "NPLO_030",
+    "expected_resolution_type": "allow",
+    "ambiguity_expected": false,
+    "gold_label": "legal_cost_ratio",
+    "candidate_metrics": [
+      "legal_cost_ratio"
+    ],
+    "required_scope_tables": [
+      "enforcement_event"
+    ],
+    "action_policy": "recommend_only"
+  }
+]
