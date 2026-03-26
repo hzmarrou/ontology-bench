@@ -60,6 +60,13 @@ def _esc(text):
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def _to_entity_id(class_name):
+    """Convert class name to Playground entity ID (lowercase first char, keep rest)."""
+    if not class_name:
+        return class_name
+    return class_name[0].lower() + class_name[1:]
+
+
 def generate(owl_path, out_path):
     owl = parse_owl(owl_path)
 
@@ -100,15 +107,8 @@ def generate(owl_path, out_path):
         lines.append('        <ont:color>' + color + "</ont:color>")
         lines.append("    </owl:Class>")
 
-    # LoanBorrowerLink (not in OWL)
-    icon, color = ENTITY_STYLE["LoanBorrowerLink"]
-    lines.append("")
-    lines.append('    <owl:Class rdf:about="' + NS + 'LoanBorrowerLink">')
-    lines.append("        <rdfs:label>LoanBorrowerLink</rdfs:label>")
-    lines.append("        <rdfs:comment>Junction entity linking borrowers to loans with role (primary, co-borrower, guarantor).</rdfs:comment>")
-    lines.append("        <ont:icon>" + icon + "</ont:icon>")
-    lines.append("        <ont:color>" + color + "</ont:color>")
-    lines.append("    </owl:Class>")
+    # NOTE: LoanBorrowerLink is NOT included — it's a Fabric implementation detail (junction table),
+    # not an OWL class. The Playground shows Borrower ↔ Loan directly via has_borrowed_loan / has_borrower.
 
     # --- Datatype Properties ---
     lines.append("")
@@ -145,8 +145,8 @@ def generate(owl_path, out_path):
         lines.append("        <ont:propertyType>" + ptype + "</ont:propertyType>")
         lines.append("    </owl:DatatypeProperty>")
 
-    # LoanBorrowerLink properties
-    for pname, ptype, is_id in [("loan_id", "integer", True), ("borrower_id", "integer", False), ("role_type", "string", False)]:
+    # LoanBorrowerLink properties — disabled for Playground (implementation detail)
+    for pname, ptype, is_id in []:
         xsd_local = "integer" if ptype == "integer" else "string"
         lines.append("")
         lines.append('    <owl:DatatypeProperty rdf:about="' + NS + "lbl_" + pname + '">')
@@ -168,8 +168,8 @@ def generate(owl_path, out_path):
     for prop in owl.object_properties:
         domain_name = domain_remap.get(prop.domain_name, prop.domain_name)
         range_name = domain_remap.get(prop.range_name, prop.range_name)
-        from_id = domain_name.lower()
-        to_id = range_name.lower()
+        from_id = _to_entity_id(domain_name)
+        to_id = _to_entity_id(range_name)
         card = "many-to-one" if prop.is_functional else "many-to-many"
 
         # Skip duplicates after remapping
@@ -196,8 +196,8 @@ def generate(owl_path, out_path):
         lines.append('        <rdfs:domain rdf:resource="' + NS + src + '"/>')
         lines.append('        <rdfs:range rdf:resource="' + NS + tgt + '"/>')
         lines.append("        <ont:cardinality>" + card + "</ont:cardinality>")
-        lines.append("        <ont:fromEntityId>" + src.lower() + "</ont:fromEntityId>")
-        lines.append("        <ont:toEntityId>" + tgt.lower() + "</ont:toEntityId>")
+        lines.append("        <ont:fromEntityId>" + _to_entity_id(src) + "</ont:fromEntityId>")
+        lines.append("        <ont:toEntityId>" + _to_entity_id(tgt) + "</ont:toEntityId>")
         lines.append("    </owl:ObjectProperty>")
 
     lines.append("")

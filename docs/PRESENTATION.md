@@ -99,7 +99,7 @@ We chose credit risk because it's:
 - 14 tables: borrowers, loans, collateral, forbearance, enforcement, collection
 - Generated deterministically from the NPLO schema
 
-*Visual: The NPLO class hierarchy as a tree diagram: Counterparty → Borrower → IndividualBorrower / CorporateBorrower, Loan → PersonalLoan / CorporateLoan. Around it, key stats in callout boxes. At the bottom, the Open Risk Manual and EBA logos.*
+*Visual: Use the WebVOWL visualization of the full NPLO ontology (upload ontology.xml to http://vowl.visualdataweb.org/webvowl.html). Shows 18 classes as blue circles with datatype properties around each class, and object properties as labeled edges. The class hierarchy is visible: Counterparty → Borrower → IndividualBorrower / CorporateBorrower. Around the visualization, key stats in callout boxes. At the bottom, the Open Risk Manual and EBA logos.*
 
 ---
 
@@ -125,7 +125,7 @@ CounterpartyGroup ←──── Borrower ────→ RatingAgency
 
 **The critical junction:** There is NO direct FK between `Loan` and `Borrower`. The connection goes through `loan_borrower_link` with a `role_type` (primary, co-borrower, guarantor). Any agent that joins `loan` directly to `borrower` will get wrong results.
 
-*Visual: Interactive-looking knowledge graph (screenshot from Ontology Playground) with colored nodes and labeled edges. Highlight the LoanBorrowerLink junction with a red callout: "This junction table is the #1 trap for data agents."*
+*Visual: Two complementary views. Top: WebVOWL screenshot showing the full OWL ontology with all 18 classes and their datatype properties. Bottom: Ontology Playground screenshot (localhost:5173) showing the 14 Fabric entities with colored icons and labeled edges — Borrower (84 properties), Collateral (34), Enforcement (43), Loan (100). Highlight the LoanBorrowerLink junction with a red callout: "This junction table is the #1 trap for data agents."*
 
 ---
 
@@ -353,7 +353,7 @@ GQL is great for graph traversal ("which entities are connected?") but cannot do
 |------|-----------------|
 | **ontology-bench** | The complete benchmark: OWL parser, Fabric clients, agents, scoring, evaluation notebook |
 | **ontology2data** | 296K rows of synthetic NPLO data, DDL schema, OWL file, metric definitions |
-| **Ontology-Playground** | Interactive web tool to explore the NPLO ontology visually (microsoft.github.io/Ontology-Playground) |
+| **Ontology-Playground** | Interactive web tool to explore the NPLO ontology visually — 14 entities, 21 relationships, click to inspect 84 Borrower properties (microsoft.github.io/Ontology-Playground) |
 
 **Reproduce in 5 steps:**
 1. `uv sync` — install dependencies
